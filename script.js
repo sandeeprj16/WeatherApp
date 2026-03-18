@@ -7,20 +7,52 @@ function getWeather() {
     .then(res => res.json())
     .then(data => {
 
-        document.getElementById("city").innerText = data.name;
-        document.getElementById("temp").innerText = data.main.temp + "°C";
-        document.getElementById("desc").innerText = data.weather[0].description;
+        // if (data.cod !== 200) {
+        // alert("City not found ❌");
+        // return;
+        // }
 
-        document.getElementById("humidity").innerText = data.main.humidity + "%";
-        document.getElementById("wind").innerText = data.wind.speed + " km/h";
-        document.getElementById("feels").innerText = data.main.feels_like + "°C";
+        // document.getElementById("city").innerText = data.name;
+        // document.getElementById("temp").innerText = data.main.temp + "°C";
+        // document.getElementById("desc").innerText = data.weather[0].description;
 
-        const icon = data.weather[0].icon;
+        // document.getElementById("humidity").innerText = data.main.humidity + "%";
+        // document.getElementById("wind").innerText = data.wind.speed + " km/h";
+        // document.getElementById("feels").innerText = data.main.feels_like + "°C";
+
+        // const icon = data.weather[0].icon;
+        // document.getElementById("icon").src =
+        // `https://openweathermap.org/img/wn/${icon}@2x.png`;
+
+        // changeBackground(data.weather[0].main);
+
+    
+
+    if (data.cod !== 200) {
+        document.getElementById("city").innerText = "❌ City not found";
+        document.getElementById("temp").innerText = "";
+        document.getElementById("desc").innerText = "";
+        document.getElementById("humidity").innerText = "";
+        document.getElementById("wind").innerText = "";
+        document.getElementById("feels").innerText = "";
+        document.getElementById("icon").src = "icons/disaster.png"; // default image
+        return;
+    }
+
+    document.getElementById("city").innerText = data.name;
+    document.getElementById("temp").innerText = data.main.temp + "°C";
+    document.getElementById("desc").innerText = data.weather[0].description;
+
+    document.getElementById("humidity").innerText = data.main.humidity + "%";
+    document.getElementById("wind").innerText = data.wind.speed + " km/h";
+    document.getElementById("feels").innerText = data.main.feels_like + "°C";
+
+    const icon = data.weather[0].icon;
         document.getElementById("icon").src =
         `https://openweathermap.org/img/wn/${icon}@2x.png`;
 
         changeBackground(data.weather[0].main);
-    });
+});
 }
 
 function changeBackground(weather) {
