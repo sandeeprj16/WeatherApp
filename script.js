@@ -1,34 +1,45 @@
 const apiKey = "61270ab8649d5c2080591cd91f64e258";
 
-function getWeather(){
+function getWeather() {
+    const city = document.getElementById("cityInput").value;
 
-const city = document.getElementById("cityInput").value.trim();
+    fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey}`)
+    .then(res => res.json())
+    .then(data => {
 
-const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+        document.getElementById("city").innerText = data.name;
+        document.getElementById("temp").innerText = data.main.temp + "°C";
+        document.getElementById("desc").innerText = data.weather[0].description;
 
-fetch(url)
-.then(response => response.json())
-.then(data => {
+        document.getElementById("humidity").innerText = data.main.humidity + "%";
+        document.getElementById("wind").innerText = data.wind.speed + " km/h";
+        document.getElementById("feels").innerText = data.main.feels_like + "°C";
 
-if (data.cod != 200) {
-    alert("City not found. Please enter a valid city.");
-    return;
+        const icon = data.weather[0].icon;
+        document.getElementById("icon").src =
+        `https://openweathermap.org/img/wn/${icon}@2x.png`;
+
+        changeBackground(data.weather[0].main);
+    });
 }
 
-document.getElementById("city").innerText = data.name;
+function changeBackground(weather) {
+    const body = document.body;
 
-document.getElementById("temperature").innerText =
-"Temperature: " + data.main.temp + " °C";
-
-document.getElementById("description").innerText =
-"Condition: " + data.weather[0].description;
-
-document.getElementById("humidity").innerText =
-"Humidity: " + data.main.humidity + "%";
-
-})
-.catch(error => {
-alert("Error fetching weather data");
-});
-
+    if(weather === "Clear") {
+        // orange color
+        body.style.background = "linear-gradient(135deg,#f7971e,#ffd200)";
+    }
+    else if(weather === "Clouds") {
+        // grey color
+        body.style.background = "linear-gradient(135deg,#bdc3c7,#2c3e50)";
+    }
+    else if(weather === "Rain") {
+        // blue color
+        body.style.background = "linear-gradient(135deg,#00c6ff,#0072ff)";
+    }
+    else {
+        // defalt color blue
+        body.style.background = "linear-gradient(135deg,#1e3c72,#2a5298)";
+    }
 }
